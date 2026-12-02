@@ -1,0 +1,2 @@
+phase,task_id,agent,start_utc,end_utc,wall_min,gpu_min,status,notes
+S0,T0.S0,orchestrator,2026-12-02T08:15,2026-12-02T08:25,10,6,auto,Kaggle GPU T4x2 + BDD100K integrity check passed
