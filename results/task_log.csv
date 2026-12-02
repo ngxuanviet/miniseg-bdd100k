@@ -1,2 +1,8 @@
 phase,task_id,agent,start_utc,end_utc,wall_min,gpu_min,status,notes
 S0,T0.S0,orchestrator,2026-12-02T08:15,2026-12-02T08:25,10,6,auto,Kaggle GPU T4x2 + BDD100K integrity check passed
+GĐ1,T1.2,A2,2026-12-02T08:25,2026-12-02T08:47,22,0,auto,viết kernel s1-pilot-data + sampling seed 42 (train/tune/calib/val/pilot/unlabeled); kernel chạy 1 lần 3.3 phút CPU
+GĐ1,T1.3,A2,2026-12-02T08:42,2026-12-02T08:47,5,0,auto,COCO RLE 4 split; pycocotools decode 720x1280 OK
+GĐ1,T1.4,A2,2026-12-02T08:42,2026-12-02T08:47,5,0,auto,YOLO-seg + data.yaml + data_valreport.yaml + rfdetr layout (hardlink qua tar OK); IoU poly vs RLE mean 0.9997
+GĐ1,T1.5,A2,2026-12-02T08:47,2026-12-02T08:55,8,0,auto,tải output + giải nén data/pilot_s + kiểm tra local + splits/viz
+S0,T0.3-local,A1-infra,2026-12-02T08:41Z,2026-12-02T08:49Z,8,0,intervened,"CPU torch + ultralytics/onnx/openvino/nncf/rfdetr/ai-edge-litert installed; opencv-python GUI build needed libGL, replaced by headless; yolo26n/m-seg, yolo11n-seg, rfdetr seg nano/medium weights downloaded; ONNX+OV export smoke ok"
+S0,T0.ISA,A1-infra,2026-12-02T08:47Z,2026-12-02T08:49Z,2,0,auto,"OV CPU p50 90ms default vs 129ms with ONEDNN_MAX_CPU_ISA=AVX2 (oneDNN verbose isa AVX-512 to AVX2); ORT unaffected 64 vs 63ms"

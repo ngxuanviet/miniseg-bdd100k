@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "/root/projects/datasets",
+  "weights_dir": "/root/projects/project-build-phase/weights",
+  "runs_dir": "/root/projects/project-build-phase/runs",
+  "uuid": "3a439f4766826f9efa6766cbeb5f157e5ed9959572734a6f02d7aac1e8ada488",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": false
+}

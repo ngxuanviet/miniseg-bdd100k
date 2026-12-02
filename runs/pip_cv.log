@@ -1,0 +1,5 @@
+Collecting opencv-python-headless
+  Using cached opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Using cached opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
+Installing collected packages: opencv-python-headless
+Successfully installed opencv-python-headless-5.1.0.95

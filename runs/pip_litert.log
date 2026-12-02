@@ -1,0 +1,15 @@
+Collecting ai-edge-litert
+  Downloading ai_edge_litert-2.4.1-cp312-cp312-manylinux_2_27_x86_64.whl.metadata (2.4 kB)
+Collecting backports.strenum (from ai-edge-litert)
+  Downloading backports_strenum-1.2.8-py3-none-any.whl.metadata (3.6 kB)
+Requirement already satisfied: flatbuffers in ./.venv/lib/python3.12/site-packages (from ai-edge-litert) (25.12.19)
+Requirement already satisfied: numpy>=1.23.2 in ./.venv/lib/python3.12/site-packages (from ai-edge-litert) (2.5.4)
+Requirement already satisfied: tqdm in ./.venv/lib/python3.12/site-packages (from ai-edge-litert) (4.70.1)
+Requirement already satisfied: typing-extensions in ./.venv/lib/python3.12/site-packages (from ai-edge-litert) (4.16.0)
+Requirement already satisfied: protobuf in ./.venv/lib/python3.12/site-packages (from ai-edge-litert) (7.36.2)
+Requirement already satisfied: ml_dtypes in ./.venv/lib/python3.12/site-packages (from ai-edge-litert) (0.7.0)
+Downloading ai_edge_litert-2.4.1-cp312-cp312-manylinux_2_27_x86_64.whl (21.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.1/21.1 MB 26.6 MB/s eta 0:00:00
+Downloading backports_strenum-1.2.8-py3-none-any.whl (7.9 kB)
+Installing collected packages: backports.strenum, ai-edge-litert
+Successfully installed ai-edge-litert-2.4.1 backports.strenum-1.2.8

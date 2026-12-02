@@ -1,0 +1,46 @@
+[{"stream_name":"stdout","time":4.300127497,"data":"{'img': {'train': '/kaggle/input/datasets/hngbimnh/bdd100k-images-10k/bdd100k/images/10k/train', 'val': '/kaggle/input/datasets/hngbimnh/bdd100k-images-10k/bdd100k/images/10k/val', 'test': '/kaggle/input/datasets/hngbimnh/bdd100k-images-10k/bdd100k/images/10k/test'}, 'bm': {'train': '/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/bitmasks/train', 'val': '/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/bitmasks/val'}, 'rle': {'train': '/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/rles/ins_seg_train.json', 'val': '/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/rles/ins_seg_val.json'}}\n"}
+,{"stream_name":"stdout","time":5.490593904,"data":"train \u003cclass 'dict'\u003e 3\n"}
+,{"stream_name":"stdout","time":5.490636441,"data":"dict keys ['frames', 'groups', 'config']\n"}
+,{"stream_name":"stdout","time":5.490642704,"data":"frame keys ['name', 'url', 'videoName', 'intrinsics', 'extrinsics', 'attributes', 'timestamp', 'frameIndex', 'size', 'labels']\n"}
+,{"stream_name":"stdout","time":5.490647491,"data":"label keys ['id', 'index', 'manualShape', 'manualAttributes', 'score', 'attributes', 'category', 'box2d', 'box3d', 'poly2d', 'rle', 'graph']\n"}
+,{"stream_name":"stdout","time":5.490666931,"data":"label0 {\"id\": \"8\", \"index\": null, \"manualShape\": null, \"manualAttributes\": null, \"score\": null, \"attributes\": {}, \"category\": \"car\", \"box2d\": {\"x1\": 447.0, \"y1\": 392.0, \"x2\": 524.0, \"y2\": 420.0}, \"box3d\": null, \"poly2d\": null, \"rle\": {\"counts\": \"[fj97Wf02O1O10000O1O1O1000000000000O10000000000000000L4M3O1O\", \"size\": \"[720, 1280]\"}, \"graph\": null}\n"}
+,{"stream_name":"stdout","time":5.536303779,"data":"train categories {'car': 71875, 'pedestrian': 9963, 'truck': 3745, 'bus': 1638, 'bicycle': 830, 'rider': 471, 'trailer': 108, 'motorcycle': 396, 'caravan': 359, 'train': 65}\n"}
+,{"stream_name":"stdout","time":5.757845201,"data":"val \u003cclass 'dict'\u003e 3\n"}
+,{"stream_name":"stdout","time":5.757881,"data":"dict keys ['frames', 'groups', 'config']\n"}
+,{"stream_name":"stdout","time":5.757894162,"data":"frame keys ['name', 'url', 'videoName', 'intrinsics', 'extrinsics', 'attributes', 'timestamp', 'frameIndex', 'size', 'labels']\n"}
+,{"stream_name":"stdout","time":5.757911635,"data":"label keys ['id', 'index', 'manualShape', 'manualAttributes', 'score', 'attributes', 'category', 'box2d', 'box3d', 'poly2d', 'rle', 'graph']\n"}
+,{"stream_name":"stdout","time":5.758631622,"data":"label0 {\"id\": \"8\", \"index\": null, \"manualShape\": null, \"manualAttributes\": null, \"score\": null, \"attributes\": {}, \"category\": \"truck\", \"box2d\": {\"x1\": 645.0, \"y1\": 247.0, \"x2\": 690.0, \"y2\": 272.0}, \"box3d\": null, \"poly2d\": null, \"rle\": {\"counts\": \"XhU\u003ei0fe0100000000000000000000000000000000000000000000000000\", \"size\": \"[720, 1280]\"}, \"graph\": null}\n"}
+,{"stream_name":"stdout","time":5.763894547,"data":"val categories {'truck': 521, 'car': 10837, 'bus': 219, 'pedestrian': 1177, 'rider': 45, 'bicycle': 100, 'caravan': 52, 'motorcycle': 47, 'train': 7, 'trailer': 8}\n"}
+,{"stream_name":"stdout","time":5.847737244,"data":"sampling done {'train': 500, 'tune': 100, 'val': 200, 'pilot': 50, 'calib': 100, 'unlabeled': 1000} 4.7\n"}
+,{"stream_name":"stdout","time":93.311943085,"data":"images copied 92.1\n"}
+,{"stream_name":"stdout","time":145.524933772,"data":"train {'n_images': 500, 'n_instances': 6677, 'instances_per_class': {'pedestrian': 846, 'rider': 88, 'car': 5123, 'truck': 298, 'bus': 122, 'train': 11, 'motorcycle': 78, 'bicycle': 111}, 'images_with_class': {'pedestrian': 192, 'rider': 56, 'car': 490, 'truck': 159, 'bus': 80, 'train': 10, 'motorcycle': 51, 'bicycle': 55}, 'size_counts': {'large': 924, 'medium': 2104, 'small': 3649}, 'crowd_per_class': {}, 'images_without_yolo_instances': 6, 'bad_decode': 0, 'zero_area': 24, 'unknown_category': 44} 144.3\n"}
+,{"stream_name":"stdout","time":155.21400425,"data":"tune {'n_images': 100, 'n_instances': 1247, 'instances_per_class': {'pedestrian': 133, 'rider': 3, 'car': 1025, 'truck': 54, 'bus': 19, 'train': 0, 'motorcycle': 2, 'bicycle': 11}, 'images_with_class': {'pedestrian': 36, 'rider': 3, 'car': 99, 'truck': 35, 'bus': 15, 'train': 0, 'motorcycle': 2, 'bicycle': 6}, 'size_counts': {'large': 173, 'medium': 406, 'small': 668}, 'crowd_per_class': {}, 'images_without_yolo_instances': 1, 'bad_decode': 0, 'zero_area': 1, 'unknown_category': 4} 154.0\n"}
+,{"stream_name":"stdout","time":176.348500281,"data":"val {'n_images': 200, 'n_instances': 2736, 'instances_per_class': {'pedestrian': 270, 'rider': 15, 'car': 2255, 'truck': 108, 'bus': 50, 'train': 2, 'motorcycle': 9, 'bicycle': 27}, 'images_with_class': {'pedestrian': 86, 'rider': 11, 'car': 195, 'truck': 65, 'bus': 27, 'train': 2, 'motorcycle': 8, 'bicycle': 13}, 'size_counts': {'small': 1480, 'medium': 910, 'large': 346}, 'crowd_per_class': {}, 'images_without_yolo_instances': 4, 'bad_decode': 0, 'zero_area': 5, 'unknown_category': 12} 175.2\n"}
+,{"stream_name":"stdout","time":180.691463813,"data":"pilot {'n_images': 50, 'n_instances': 552, 'instances_per_class': {'pedestrian': 40, 'rider': 2, 'car': 466, 'truck': 34, 'bus': 8, 'train': 0, 'motorcycle': 1, 'bicycle': 1}, 'images_with_class': {'pedestrian': 14, 'rider': 2, 'car': 50, 'truck': 21, 'bus': 5, 'train': 0, 'motorcycle': 1, 'bicycle': 1}, 'size_counts': {'large': 98, 'medium': 169, 'small': 285}, 'crowd_per_class': {}, 'images_without_yolo_instances': 0, 'bad_decode': 0, 'zero_area': 1, 'unknown_category': 8} 179.5\n"}
+,{"stream_name":"stdout","time":180.706983778,"data":"{'n': 11206, 'mean_iou': 0.9996670519812085, 'min_iou': 0.6803750266354145, 'p5_iou': 1.0, 'p1_iou': 0.9944021257381035, 'n_below_0.8': 2, 'n_below_0.9': 5, 'per_split_mean': {'train': 0.9996956637918409, 'tune': 0.9998298912785506, 'val': 0.999526576487905, 'pilot': 0.9996484552564788}, 'degenerate_dropped': {'train': 2, 'val': 4}, 'multipart_merged': {'train': 62, 'tune': 8, 'val': 42, 'pilot': 6}, 'crowd_not_exported_to_yolo': {}, 'method': 'external contours (CHAIN_APPROX_SIMPLE), top 12 parts by area, merged with ultralytics merge_multi_segment; holes ignored; crowd skipped'} 179.5\n"}
+,{"stream_name":"stdout","time":180.770761354,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":180.808005816,"data":"Done (t=0.04s)\n"}
+,{"stream_name":"stdout","time":180.80804656,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":180.811128716,"data":"index created!\n"}
+,{"stream_name":"stdout","time":181.164939858,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":181.172008532,"data":"Done (t=0.01s)\n"}
+,{"stream_name":"stdout","time":181.172046629,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":181.172591199,"data":"index created!\n"}
+,{"stream_name":"stdout","time":181.521176541,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":181.534695452,"data":"Done (t=0.01s)\n"}
+,{"stream_name":"stdout","time":181.534734146,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":181.535774609,"data":"index created!\n"}
+,{"stream_name":"stdout","time":181.905888799,"data":"loading annotations into memory...\n"}
+,{"stream_name":"stdout","time":181.909001639,"data":"Done (t=0.00s)\n"}
+,{"stream_name":"stdout","time":181.909041423,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":181.90904859,"data":"index created!\n"}
+,{"stream_name":"stdout","time":182.283146086,"data":"layouts done 181.1\n"}
+,{"stream_name":"stdout","time":193.707963349,"data":"{'n_images': 50, 'union_pixel_iou_mean': 0.9996215081444706, 'union_pixel_iou_min': 0.9810754072235247, 'instance_count_diff(rle-png)': {'mean': -0.02, 'n_images_nonzero': 1}, 'per_instance_iou_mean': 1.0, 'per_instance_iou_min': 1.0, 'per_instance_below_0.9': 0, 'n_instances': 755, 'class_match_frac': 1.0} 192.5\n"}
+,{"stream_name":"stdout","time":196.384907618,"data":"DONE 195.2\n"}
+,{"stream_name":"stderr","time":199.954509757,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":199.954551533,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":200.3062273,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":200.306279899,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":202.39309643,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":203.858709902,"data":"[NbConvertApp] Writing 401275 bytes to __results__.html\n"}
+]

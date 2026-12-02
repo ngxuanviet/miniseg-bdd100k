@@ -1,0 +1,16 @@
+{
+ "id": "ngxuanviet/s1-pilot-data",
+ "title": "s1-pilot-data",
+ "code_file": "build.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "mohotta/bdd100k-ins-seg-labels-trainvalx",
+  "hngbimnh/bdd100k-images-10k"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
