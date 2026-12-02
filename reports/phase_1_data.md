@@ -11,7 +11,7 @@ Dựng bộ dữ liệu Pilot-S (spec mục 2) trên Kaggle từ BDD100K 10k + n
 | T1.4 | YOLO-seg + `data.yaml` (val=tune) + `data_valreport.yaml` (val=val) + layout rfdetr | auto | trong cùng kernel | 0 |
 | T1.5 | Tải output (tar 223 MB), giải nén, kiểm tra local, ghi splits/viz | auto | ~8 phút | 0 |
 
-Kernel `ngxuanviet/s1-pilot-data` (private, CPU, internet bật nhưng không cần pip): chạy thành công ngay lần đầu, 195 s. Không dùng GPU.
+Kernel `<user>/s1-pilot-data` (private, CPU, internet bật nhưng không cần pip): chạy thành công ngay lần đầu, 195 s. Không dùng GPU.
 
 ## Kết quả số
 Nguồn: `runs/s1/s1_report.json`. Số instance (kể cả `iscrowd`; không có nhãn crowd nào trong 4 split — `attributes` rỗng):
