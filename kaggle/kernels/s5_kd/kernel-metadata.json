@@ -1,0 +1,1 @@
+{"id": "ngxuanviet/s5-kd","title": "s5-kd","code_file": "kd.py","language": "python","kernel_type": "script","is_private": true,"enable_gpu": true,"enable_internet": true,"dataset_sources": [],"competition_sources": [],"kernel_sources": ["ngxuanviet/s1-pilot-data","ngxuanviet/s3-train-yolo"]}

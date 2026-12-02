@@ -1,0 +1,35 @@
+{
+ "torch": {
+  "n_ref": 77,
+  "n_ours": 77,
+  "matched": 77,
+  "box_iou_mean": 0.9999889731407166,
+  "box_iou_min": 0.9997946619987488,
+  "mask_iou_mean": 0.9999897890594812,
+  "mask_iou_min": 0.999219968798752,
+  "score_absdiff_mean": 2.5858352710674336e-06,
+  "score_absdiff_max": 1.952052116394043e-05
+ },
+ "ort": {
+  "n_ref": 77,
+  "n_ours": 77,
+  "matched": 77,
+  "box_iou_mean": 0.9999886155128479,
+  "box_iou_min": 0.9997946619987488,
+  "mask_iou_mean": 1.0,
+  "mask_iou_min": 1.0,
+  "score_absdiff_mean": 2.6647920732374316e-06,
+  "score_absdiff_max": 1.850724220275879e-05
+ },
+ "openvino": {
+  "n_ref": 77,
+  "n_ours": 77,
+  "matched": 77,
+  "box_iou_mean": 0.9999890923500061,
+  "box_iou_min": 0.9997977018356323,
+  "mask_iou_mean": 0.9999898697246592,
+  "mask_iou_min": 0.999219968798752,
+  "score_absdiff_mean": 2.6144764640114526e-06,
+  "score_absdiff_max": 1.84476375579834e-05
+ }
+}

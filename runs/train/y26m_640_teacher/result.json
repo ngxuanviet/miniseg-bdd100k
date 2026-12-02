@@ -1,0 +1,55 @@
+{
+ "tag": "y26m_640_teacher",
+ "weights": "yolo26m-seg.pt",
+ "imgsz": 640,
+ "epochs_planned": 30,
+ "train_min": 16.5,
+ "epochs_done": 30,
+ "batch_size": 16,
+ "args_batch": 16,
+ "mask_map": 0.12909559524964193,
+ "mask_map50": 0.2377037176240775,
+ "box_map": 0.17305449209290674,
+ "box_map50": 0.2674772504694831,
+ "mask_ap_per_class": {
+  "pedestrian": 0.22135156205897677,
+  "rider": 0.07367070040337367,
+  "car": 0.3023380355271311,
+  "truck": 0.2208902348358297,
+  "bus": 0.19145301886960203,
+  "train": 0.0,
+  "motorcycle": 0.0017355853232382062,
+  "bicycle": 0.021325624978984044
+ },
+ "mask_ap50_per_class": {
+  "pedestrian": 0.49495057087554334,
+  "rider": 0.14631463146314633,
+  "car": 0.5616556157478175,
+  "truck": 0.3514155570046801,
+  "bus": 0.25383753615137433,
+  "train": 0.0,
+  "motorcycle": 0.0044651523975927,
+  "bicycle": 0.08899067735246578
+ },
+ "box_ap_per_class": {
+  "pedestrian": 0.2984161821429644,
+  "rider": 0.12449069013756864,
+  "car": 0.44060136100371894,
+  "truck": 0.272776356571681,
+  "bus": 0.2025453652909675,
+  "train": 0.0,
+  "motorcycle": 0.00486563350288623,
+  "bicycle": 0.04074034809346709
+ },
+ "classes_in_val": [
+  "pedestrian",
+  "rider",
+  "car",
+  "truck",
+  "bus",
+  "train",
+  "motorcycle",
+  "bicycle"
+ ],
+ "status": "ok"
+}

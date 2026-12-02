@@ -6,3 +6,8 @@ GĐ1,T1.4,A2,2026-12-02T08:42,2026-12-02T08:47,5,0,auto,YOLO-seg + data.yaml + d
 GĐ1,T1.5,A2,2026-12-02T08:47,2026-12-02T08:55,8,0,auto,tải output + giải nén data/pilot_s + kiểm tra local + splits/viz
 S0,T0.3-local,A1-infra,2026-12-02T08:41Z,2026-12-02T08:49Z,8,0,intervened,"CPU torch + ultralytics/onnx/openvino/nncf/rfdetr/ai-edge-litert installed; opencv-python GUI build needed libGL, replaced by headless; yolo26n/m-seg, yolo11n-seg, rfdetr seg nano/medium weights downloaded; ONNX+OV export smoke ok"
 S0,T0.ISA,A1-infra,2026-12-02T08:47Z,2026-12-02T08:49Z,2,0,auto,"OV CPU p50 90ms default vs 129ms with ONEDNN_MAX_CPU_ISA=AVX2 (oneDNN verbose isa AVX-512 to AVX2); ORT unaffected 64 vs 63ms"
+GĐ2,T2.1,A3-harness,2026-12-02T08:52Z,2026-12-02T09:10Z,18,0,auto,src/eval/coco_eval.py + tests (GT-as-pred mAP>0.99; bootstrap CI cross-checked vs COCOeval)
+GĐ2,T2.2,A3-harness,2026-12-02T09:10Z,2026-12-02T09:35Z,25,0,intervened,"YOLO+RF-DETR predictors; RLE conversion first 1.4s/img (float masks copy) fixed to 0.1-0.25s; rfdetr resize uint8->float32 to match torchvision"
+GĐ2,T2.3,A3-harness,2026-12-02T09:20Z,2026-12-02T09:40Z,20,0,auto,"bench CLI (worker subprocess, matrix.csv, export_matrix.csv); rfdetr ONNX export OK, OV reads ONNX"
+GĐ2,T2.4-verify,A3-harness,2026-12-02T08:57Z,2026-12-02T10:30Z,90,0,auto,"10 zero-shot verification benches + repeat run + rfdetr runner validation (box IoU 0.9999)"
+GĐ2,T2.4-crosscheck,A3-harness,2026-12-02T10:30Z,2026-12-02T11:00Z,30,0,intervened,"ultralytics val data_valreport.yaml path '.' resolves to cwd -> abs-path copy; gap vs ultralytics val 1.4-2.4 mAP pts from prediction differences (not metric), documented"

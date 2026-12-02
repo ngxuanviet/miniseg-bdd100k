@@ -1,0 +1,136 @@
+{
+ "row": {
+  "model": "rf-detr-seg-nano",
+  "family": "rfdetr",
+  "train_imgsz": "coco",
+  "eval_imgsz": 312,
+  "runtime": "openvino",
+  "precision": "fp32",
+  "hw_profile": "cpu_sim",
+  "isa": "avx2",
+  "mask_map": 0.1469,
+  "mask_map50": 0.2523,
+  "box_map": 0.1913,
+  "ap_small": 0.0205,
+  "ap_medium": 0.1853,
+  "ap_large": 0.4342,
+  "ap_two_wheel": 0.0499,
+  "ap_per_class_json": "{\"pedestrian\": 0.1332, \"rider\": 0.0, \"car\": 0.2766, \"truck\": 0.28, \"bus\": 0.2768, \"train\": 0.0589, \"motorcycle\": 0.1185, \"bicycle\": 0.0311}",
+  "lat_infer_p50": 522.1,
+  "lat_infer_p95": 610.0,
+  "lat_e2e_p50": 815.8,
+  "lat_e2e_p95": 924.3,
+  "thr_img_s": 1.225,
+  "repeat_spread_pct": 2.1,
+  "peak_rss_mb": 704.0,
+  "model_size_mb": 122.8,
+  "notes": "zero-shot COCO pretrained; OV reads rfdetr ONNX"
+ },
+ "worker": {
+  "rep": [
+   {
+    "e2e_p50": 801.5904014973785,
+    "e2e_p95": 924.2944463112508,
+    "inf_p50": 522.1308784966823,
+    "inf_p95": 609.998412902496
+   },
+   {
+    "e2e_p50": 815.8161665051011,
+    "e2e_p95": 904.9346771549608,
+    "inf_p50": 521.1203465005383,
+    "inf_p95": 610.0009045898332
+   },
+   {
+    "e2e_p50": 819.0655420039548,
+    "e2e_p95": 929.2847561526287,
+    "inf_p50": 534.2327760008629,
+    "inf_p95": 616.2657806031348
+   }
+  ],
+  "thr": 1.224960675917057,
+  "wall": 163.2705473179958,
+  "n": 200,
+  "rss": 704.077824,
+  "mean_ms": {
+   "decode": 5.946762620054263,
+   "pre": 6.280089170177234,
+   "infer": 534.5812558837255,
+   "post": 96.8847362997379,
+   "rle": 166.62245749976137
+  },
+  "mean_dets": 83.29,
+  "isa_env": "AVX2",
+  "n_preds": 16477
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_preds": 16477,
+  "mask_map": 0.14689793476223859,
+  "mask_map50": 0.2522751954773044,
+  "mask_map75": 0.14511459536061347,
+  "ap_small": 0.020476301796876057,
+  "ap_medium": 0.18527302564681755,
+  "ap_large": 0.4341621681125884,
+  "mask_ap_per_class": {
+   "pedestrian": 0.13323536304924563,
+   "rider": 0.0,
+   "car": 0.2766408155636652,
+   "truck": 0.27998231322326533,
+   "bus": 0.2768024716605961,
+   "train": 0.05891089108910891,
+   "motorcycle": 0.11848184818481847,
+   "bicycle": 0.031129775327208942
+  },
+  "ap_two_wheel": 0.049870541170675804,
+  "ap_two_wheel_skipped": [],
+  "box_map": 0.1913485455262814,
+  "box_map50": 0.2974661770382189,
+  "box_map75": 0.19833863191471618,
+  "box_ap_per_class": {
+   "pedestrian": 0.24173054443692432,
+   "rider": 0.0,
+   "car": 0.364572514643347,
+   "truck": 0.31821093689730706,
+   "bus": 0.2953615771524622,
+   "train": 0.0504950495049505,
+   "motorcycle": 0.1749174917491749,
+   "bicycle": 0.08550024982608526
+  },
+  "ap_per_class": {
+   "pedestrian": 0.13323536304924563,
+   "rider": 0.0,
+   "car": 0.2766408155636652,
+   "truck": 0.27998231322326533,
+   "bus": 0.2768024716605961,
+   "train": 0.05891089108910891,
+   "motorcycle": 0.11848184818481847,
+   "bicycle": 0.031129775327208942
+  }
+ },
+ "spread_infer_p50_pct": 2.5113300209476064,
+ "args": {
+  "model": "runs/weights/rf-detr-seg-nano.pt",
+  "family": "rfdetr",
+  "imgsz": 312,
+  "runtime": "openvino",
+  "precision": "fp32",
+  "isa": "avx2",
+  "split": "val",
+  "out": "results/bench",
+  "tag": null,
+  "train_imgsz": "coco",
+  "class_map": "coco",
+  "variant": "nano",
+  "hw_profile": "cpu_sim",
+  "threads": 4,
+  "conf": 0.001,
+  "n_timed": 100,
+  "repeats": 3,
+  "notes": "zero-shot COCO pretrained; OV reads rfdetr ONNX",
+  "ci": false,
+  "worker": false,
+  "artifact": "runs/export/rfdetr_rf-detr-seg-nano/rfdetr-seg-nano.onnx",
+  "pred_out": "results/bench/rf-detr-seg-nano_openvino_fp32_312_avx2_val_1796204109_pred.json",
+  "worker_out": "results/bench/rf-detr-seg-nano_openvino_fp32_312_avx2_val_1796204109_worker.json"
+ }
+}

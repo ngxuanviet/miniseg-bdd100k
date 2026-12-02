@@ -1,0 +1,32 @@
+{
+ "ours": {
+  "mask_map": 0.10762964357229647,
+  "mask_map50": 0.1920190515050538,
+  "box_map": 0.12432137247248004,
+  "box_map50": 0.21789868247884225
+ },
+ "ultralytics": {
+  "mask_map": 0.12114465808302863,
+  "mask_map50": 0.21412418544720824,
+  "box_map": 0.14801041975065726,
+  "box_map50": 0.236363132288251
+ },
+ "diff_points": {
+  "mask_map": -1.3515014510732157,
+  "mask_map50": -2.2105133942154436,
+  "box_map": -2.368904727817722,
+  "box_map50": -1.8464449809408756
+ },
+ "ours_eval_on_ultralytics_predictions_json": {
+  "mask_map": 0.12424871539505078,
+  "box_map": 0.14941958194594523,
+  "mask_map50": 0.21504743133620638,
+  "box_map50": 0.24196910582737882
+ },
+ "ultralytics_internal_with_save_json": {
+  "mask_map": 0.12435806258183839,
+  "box_map": 0.14801041975065726
+ },
+ "diag_box_map_predict_style_384x640": 0.1209,
+ "diag_box_map_val_style_pad_384x672": 0.13468854520594328
+}

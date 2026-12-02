@@ -1,0 +1,181 @@
+{
+ "row": {
+  "model": "y26n_640",
+  "family": "yolo",
+  "train_imgsz": "640",
+  "eval_imgsz": 640,
+  "runtime": "torch",
+  "precision": "fp32",
+  "hw_profile": "cpu_sim",
+  "isa": "default",
+  "mask_map": 0.1076,
+  "mask_map50": 0.192,
+  "box_map": 0.1243,
+  "ap_small": 0.0249,
+  "ap_medium": 0.1518,
+  "ap_large": 0.3035,
+  "ap_two_wheel": 0.018,
+  "ap_per_class_json": "{\"pedestrian\": 0.1791, \"rider\": 0.0, \"car\": 0.3173, \"truck\": 0.1255, \"bus\": 0.1851, \"train\": 0.0, \"motorcycle\": 0.0373, \"bicycle\": 0.0168}",
+  "lat_infer_p50": 70.1,
+  "lat_infer_p95": 86.0,
+  "lat_e2e_p50": 367.5,
+  "lat_e2e_p95": 415.3,
+  "thr_img_s": 2.696,
+  "repeat_spread_pct": 1.3,
+  "peak_rss_mb": 798.0,
+  "model_size_mb": 6.6,
+  "notes": "fine-tuned 15ep Kaggle; used for eval crosscheck"
+ },
+ "worker": {
+  "rep": [
+   {
+    "e2e_p50": 368.8387025031261,
+    "e2e_p95": 415.28410759128747,
+    "inf_p50": 71.85301650315523,
+    "inf_p95": 86.03954235659329
+   },
+   {
+    "e2e_p50": 367.52170349791413,
+    "e2e_p95": 410.6557006001822,
+    "inf_p50": 70.12841949472204,
+    "inf_p95": 83.77402529877145
+   },
+   {
+    "e2e_p50": 363.9126784983091,
+    "e2e_p95": 416.1065954416699,
+    "inf_p50": 70.03680650086608,
+    "inf_p95": 87.93330655535101
+   }
+  ],
+  "thr": 2.6964920749986314,
+  "wall": 74.17043864299194,
+  "n": 200,
+  "rss": 798.420992,
+  "mean_ms": {
+   "decode": 6.313473653378121,
+   "pre": 2.3159190639853477,
+   "infer": 71.85941445631518,
+   "post": 25.44965851663922,
+   "rle": 244.92146493998007
+  },
+  "mean_dets": 95.71,
+  "isa_env": null,
+  "n_preds": 19423
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_preds": 19423,
+  "mask_map": 0.10762964357229647,
+  "mask_map50": 0.1920190515050538,
+  "mask_map75": 0.1041672513421492,
+  "ap_small": 0.024929583932131526,
+  "ap_medium": 0.1517825675395327,
+  "ap_large": 0.30346935167158967,
+  "mask_ap_per_class": {
+   "pedestrian": 0.1791201993161175,
+   "rider": 0.0,
+   "car": 0.31726379971072427,
+   "truck": 0.12554773744758463,
+   "bus": 0.1850568454057949,
+   "train": 0.0,
+   "motorcycle": 0.03726139960934868,
+   "bicycle": 0.016787167088801902
+  },
+  "ap_two_wheel": 0.01801618889938353,
+  "ap_two_wheel_skipped": [],
+  "box_map": 0.12432137247248004,
+  "box_map50": 0.21789868247884225,
+  "box_map75": 0.121415908142514,
+  "box_ap_per_class": {
+   "pedestrian": 0.23933971481288874,
+   "rider": 0.0,
+   "car": 0.3662729349970262,
+   "truck": 0.1215160773151509,
+   "bus": 0.18834946107851203,
+   "train": 0.0,
+   "motorcycle": 0.04368087829191082,
+   "bicycle": 0.03541191328435169
+  },
+  "ap_per_class": {
+   "pedestrian": 0.1791201993161175,
+   "rider": 0.0,
+   "car": 0.31726379971072427,
+   "truck": 0.12554773744758463,
+   "bus": 0.1850568454057949,
+   "train": 0.0,
+   "motorcycle": 0.03726139960934868,
+   "bicycle": 0.016787167088801902
+  },
+  "ci95": {
+   "per_class": {
+    "pedestrian": [
+     0.1321335254174142,
+     0.22377855861628
+    ],
+    "rider": [
+     0.0,
+     0.0
+    ],
+    "car": [
+     0.29495787301703325,
+     0.3446277742398974
+    ],
+    "truck": [
+     0.0735495833642284,
+     0.20217386551474326
+    ],
+    "bus": [
+     0.09921048906361224,
+     0.3209819018849273
+    ],
+    "train": [
+     0.0,
+     0.0
+    ],
+    "motorcycle": [
+     0.0,
+     0.12646574205269517
+    ],
+    "bicycle": [
+     0.0,
+     0.09182891818593625
+    ]
+   },
+   "ap_two_wheel": [
+    0.002530704911300049,
+    0.05590919830169597
+   ],
+   "mask_map": [
+    0.0927240411639047,
+    0.14606771992239867
+   ],
+   "n_resamples": 200
+  }
+ },
+ "spread_infer_p50_pct": 2.5898344998718303,
+ "args": {
+  "model": "runs/train/y26n_640/best.pt",
+  "family": "yolo",
+  "imgsz": 640,
+  "runtime": "torch",
+  "precision": "fp32",
+  "isa": "default",
+  "split": "val",
+  "out": "results/bench",
+  "tag": "y26n_640",
+  "train_imgsz": "640",
+  "class_map": "ft",
+  "variant": "nano",
+  "hw_profile": "cpu_sim",
+  "threads": 4,
+  "conf": 0.001,
+  "n_timed": 100,
+  "repeats": 3,
+  "notes": "fine-tuned 15ep Kaggle; used for eval crosscheck",
+  "ci": true,
+  "worker": false,
+  "artifact": "runs/train/y26n_640/best.pt",
+  "pred_out": "results/bench/y26n_640_torch_fp32_640_default_val_1796204589_pred.json",
+  "worker_out": "results/bench/y26n_640_torch_fp32_640_default_val_1796204589_worker.json"
+ }
+}
