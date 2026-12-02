@@ -1,0 +1,159 @@
+{
+ "row": {
+  "model": "yolo11n-seg",
+  "family": "yolo",
+  "train_imgsz": "coco",
+  "eval_imgsz": 640,
+  "runtime": "torch",
+  "precision": "fp32",
+  "hw_profile": "cpu_sim",
+  "isa": "default",
+  "mask_map": 0.1107,
+  "mask_map50": 0.1863,
+  "box_map": 0.1351,
+  "ap_small": 0.0199,
+  "ap_medium": 0.142,
+  "ap_large": 0.3538,
+  "ap_two_wheel": 0.0237,
+  "ap_per_class_json": "{\"pedestrian\": 0.1617, \"rider\": 0.0, \"car\": 0.2875, \"truck\": 0.1456, \"bus\": 0.2198, \"train\": 0.0, \"motorcycle\": 0.0475, \"bicycle\": 0.0237}",
+  "lat_infer_p50": 67.9,
+  "lat_infer_p95": 82.6,
+  "lat_e2e_p50": 316.6,
+  "lat_e2e_p95": 380.0,
+  "thr_img_s": 3.164,
+  "repeat_spread_pct": 1.7,
+  "peak_rss_mb": 807.0,
+  "model_size_mb": 6.2,
+  "input_shape": "1x3x384x640",
+  "nms": "nms",
+  "threads": "4 (torch/own)",
+  "deploy_conf": 0.22,
+  "thr_deploy_img_s": 10.448,
+  "notes": "zero-shot COCO pretrained"
+ },
+ "worker": {
+  "rep": [
+   {
+    "e2e_p50": 316.617184500501,
+    "e2e_p95": 380.8354485037853,
+    "inf_p50": 67.88850000157254,
+    "inf_p95": 83.18113319473923
+   },
+   {
+    "e2e_p50": 318.1877854949562,
+    "e2e_p95": 379.9923518956348,
+    "inf_p50": 67.26412549323868,
+    "inf_p95": 82.62324620736763
+   },
+   {
+    "e2e_p50": 312.9117030039197,
+    "e2e_p95": 379.75263206099044,
+    "inf_p50": 68.99757400242379,
+    "inf_p95": 82.22889815006056
+   }
+  ],
+  "thr": 3.1638221971091913,
+  "wall": 63.21467754500918,
+  "n": 200,
+  "mean_ms": {
+   "decode": 6.1085573728390345,
+   "pre": 2.272728800016921,
+   "infer": 69.02369156989153,
+   "post": 28.81848168375048,
+   "mask": 33.57575164001901,
+   "rle": 159.6104936232829
+  },
+  "mean_dets": 75.33,
+  "isa_env": null,
+  "n_preds": 15088,
+  "input_hw": [
+   384,
+   640
+  ],
+  "nms_mode": "nms",
+  "rss": 807.19872,
+  "threads_applied": {
+   "requested": 4
+  },
+  "deploy_conf": 0.22,
+  "deploy_f1_tune": 0.4954499494438827,
+  "thr_deploy": [
+   10.433442673050463,
+   10.46309021759203
+  ],
+  "deploy_dets_per_img": 7.915
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_preds": 15088,
+  "mask_map": 0.11072275328966896,
+  "mask_map50": 0.1863443791516066,
+  "mask_map75": 0.10155714083538937,
+  "ap_small": 0.019871208973956937,
+  "ap_medium": 0.1420477073350924,
+  "ap_large": 0.35376743382234993,
+  "mask_ap_per_class": {
+   "pedestrian": 0.16169852442626234,
+   "rider": 0.0,
+   "car": 0.28748788467057046,
+   "truck": 0.14556789864447836,
+   "bus": 0.21980519704858134,
+   "train": 0.0,
+   "motorcycle": 0.04752475247524751,
+   "bicycle": 0.02369776905221167
+  },
+  "ap_two_wheel": 0.023740840509153063,
+  "ap_two_wheel_skipped": [],
+  "box_map": 0.13506722249488273,
+  "box_map50": 0.19957236729352396,
+  "box_map75": 0.1457492392864537,
+  "box_ap_per_class": {
+   "pedestrian": 0.23293819859164863,
+   "rider": 0.0,
+   "car": 0.34112094242955754,
+   "truck": 0.1477349690544217,
+   "bus": 0.23427680302868115,
+   "train": 0.0,
+   "motorcycle": 0.07128712871287125,
+   "bicycle": 0.05317973814188141
+  },
+  "ap_per_class": {
+   "pedestrian": 0.16169852442626234,
+   "rider": 0.0,
+   "car": 0.28748788467057046,
+   "truck": 0.14556789864447836,
+   "bus": 0.21980519704858134,
+   "train": 0.0,
+   "motorcycle": 0.04752475247524751,
+   "bicycle": 0.02369776905221167
+  }
+ },
+ "spread_infer_p50_pct": 2.5533757693054886,
+ "spread_deploy_pct": 0.28375563254174346,
+ "args": {
+  "model": "runs/weights/yolo11n-seg.pt",
+  "family": "yolo",
+  "imgsz": 640,
+  "runtime": "torch",
+  "precision": "fp32",
+  "isa": "default",
+  "split": "val",
+  "out": "results/bench",
+  "tag": "yolo11n-seg",
+  "class_map": "coco",
+  "nms": "nms",
+  "train_imgsz": "coco",
+  "variant": "nano",
+  "hw_profile": "cpu_sim",
+  "threads": 4,
+  "conf": 0.001,
+  "n_timed": 100,
+  "repeats": 3,
+  "notes": "zero-shot COCO pretrained",
+  "ci": false,
+  "worker": false,
+  "artifact": "runs/weights/yolo11n-seg.pt",
+  "pred_out": "results/bench/yolo11n-seg_torch_fp32_640_default_val_1796208450_pred.json",
+  "worker_out": "results/bench/yolo11n-seg_torch_fp32_640_default_val_1796208450_worker.json"
+ }
+}

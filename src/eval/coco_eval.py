@@ -108,14 +108,27 @@ def _fast_ap(E, img_idx, k):
     return float(np.mean(aps))
 
 
-def bootstrap(E, n=200, seed=0):
-    """Image-level bootstrap on a COCOeval (segm) that has run evaluate(); returns CI dict."""
+def cluster_of(file_name: str) -> str:
+    """BDD frames are '<video>-<frame>.jpg'; cluster = video prefix."""
+    return file_name.split("-")[0]
+
+
+def bootstrap(E, n=200, seed=0, clusters=None):
+    """Bootstrap on a COCOeval (segm) that has run evaluate(); returns CI dict.
+    clusters=None: resample images. clusters=list (per image, aligned with E.params.imgIds): resample clusters
+    (video sequences) with replacement and take all their images."""
     rng = np.random.default_rng(seed)
     I = len(E.params.imgIds); cats = E.params.catIds
+    if clusters is not None:
+        uniq = sorted(set(clusters)); members = {c: [i for i, x in enumerate(clusters) if x == c] for c in uniq}
     names = {c: CLASS_NAMES.get(c, str(c)) for c in cats}
     samples = {c: [] for c in cats}; tw = []; mm = []
     for _ in range(n):
-        idx = rng.integers(0, I, I)
+        if clusters is None:
+            idx = rng.integers(0, I, I)
+        else:
+            pick = rng.integers(0, len(uniq), len(uniq))
+            idx = np.array([j for k in pick for j in members[uniq[k]]], dtype=int)
         ap = {c: _fast_ap(E, idx, k) for k, c in enumerate(cats)}
         for c in cats:
             samples[c].append(ap[c])
@@ -126,7 +139,8 @@ def bootstrap(E, n=200, seed=0):
             return [float("nan")] * 2
         return [float(np.nanpercentile(x, 2.5)), float(np.nanpercentile(x, 97.5))]
     return {"per_class": {names[c]: ci(samples[c]) for c in cats},
-            "ap_two_wheel": ci(tw), "mask_map": ci(mm), "n_resamples": n}
+            "ap_two_wheel": ci(tw), "mask_map": ci(mm), "n_resamples": n,
+            "unit": "image" if clusters is None else f"cluster(video prefix, {len(uniq)} clusters)"}
 
 
 def evaluate(pred_json, gt_json, ci: bool = False, ci_n: int = 200) -> dict:
@@ -151,8 +165,11 @@ def evaluate(pred_json, gt_json, ci: bool = False, ci_n: int = 200) -> dict:
             tw, skipped = _two_wheel(pc)
             out["ap_two_wheel"] = tw; out["ap_two_wheel_skipped"] = skipped
     out["ap_per_class"] = out["mask_ap_per_class"]
-    if ci:
-        out["ci95"] = bootstrap(Es["segm"], ci_n)
+    if ci:  # primary CI = cluster (video) bootstrap; image-level kept for reference
+        E = Es["segm"]
+        cl = [cluster_of(gt.imgs[i]["file_name"]) for i in E.params.imgIds]
+        out["ci95"] = bootstrap(E, ci_n, clusters=cl)
+        out["ci95_image"] = bootstrap(E, ci_n)
     return out
 
 

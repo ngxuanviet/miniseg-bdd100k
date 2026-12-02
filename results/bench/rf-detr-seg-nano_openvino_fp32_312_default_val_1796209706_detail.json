@@ -1,0 +1,159 @@
+{
+ "row": {
+  "model": "rf-detr-seg-nano",
+  "family": "rfdetr",
+  "train_imgsz": "coco",
+  "eval_imgsz": 312,
+  "runtime": "openvino",
+  "precision": "fp32",
+  "hw_profile": "cpu_sim",
+  "isa": "default",
+  "mask_map": 0.1469,
+  "mask_map50": 0.2523,
+  "box_map": 0.1913,
+  "ap_small": 0.0205,
+  "ap_medium": 0.1853,
+  "ap_large": 0.4342,
+  "ap_two_wheel": 0.0499,
+  "ap_per_class_json": "{\"pedestrian\": 0.1332, \"rider\": 0.0, \"car\": 0.2766, \"truck\": 0.28, \"bus\": 0.2768, \"train\": 0.0589, \"motorcycle\": 0.1185, \"bicycle\": 0.0311}",
+  "lat_infer_p50": 369.9,
+  "lat_infer_p95": 432.7,
+  "lat_e2e_p50": 669.2,
+  "lat_e2e_p95": 739.9,
+  "thr_img_s": 1.583,
+  "repeat_spread_pct": 3.4,
+  "peak_rss_mb": 695.0,
+  "model_size_mb": 122.8,
+  "input_shape": "1x3x312x312",
+  "nms": "e2e",
+  "threads": "4 (torch/own)",
+  "deploy_conf": 0.38,
+  "thr_deploy_img_s": 2.521,
+  "notes": "zero-shot COCO pretrained; OV reads rfdetr ONNX"
+ },
+ "worker": {
+  "rep": [
+   {
+    "e2e_p50": 669.1685100013274,
+    "e2e_p95": 795.8451339101885,
+    "inf_p50": 369.8404160022619,
+    "inf_p95": 437.41040270033403
+   },
+   {
+    "e2e_p50": 670.2325560036115,
+    "e2e_p95": 739.9224500033597,
+    "inf_p50": 370.26893450092757,
+    "inf_p95": 432.7042979559337
+   },
+   {
+    "e2e_p50": 647.4174555041827,
+    "e2e_p95": 728.2963527512038,
+    "inf_p50": 369.921814504778,
+    "inf_p95": 425.56619059250806
+   }
+  ],
+  "thr": 1.5828106315013073,
+  "wall": 126.3575035570102,
+  "n": 200,
+  "mean_ms": {
+   "decode": 6.083552770287497,
+   "pre": 6.176591670615987,
+   "infer": 374.09958874292596,
+   "post": 0.9441931168354737,
+   "mask": 97.73398837690668,
+   "rle": 173.0744908626851
+  },
+  "mean_dets": 83.3,
+  "isa_env": null,
+  "n_preds": 16478,
+  "input_hw": [
+   312,
+   312
+  ],
+  "nms_mode": "e2e",
+  "rss": 695.300096,
+  "threads_applied": {
+   "requested": 4
+  },
+  "deploy_conf": 0.38,
+  "deploy_f1_tune": 0.5534718702483528,
+  "thr_deploy": [
+   2.5209327650615827,
+   2.521173431884558
+  ],
+  "deploy_dets_per_img": 7.83
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_preds": 16478,
+  "mask_map": 0.1468978292282128,
+  "mask_map50": 0.25227572481763205,
+  "mask_map75": 0.1451146243072486,
+  "ap_small": 0.020476829591542473,
+  "ap_medium": 0.18527273446493717,
+  "ap_large": 0.4341620528815011,
+  "mask_ap_per_class": {
+   "pedestrian": 0.1332353259257344,
+   "rider": 0.0,
+   "car": 0.2766400055447898,
+   "truck": 0.27998231609344554,
+   "bus": 0.2768024716605961,
+   "train": 0.05891089108910891,
+   "motorcycle": 0.11848184818481847,
+   "bicycle": 0.031129775327208942
+  },
+  "ap_two_wheel": 0.049870541170675804,
+  "ap_two_wheel_skipped": [],
+  "box_map": 0.191348085302882,
+  "box_map50": 0.29746347874425466,
+  "box_map75": 0.19833965771086468,
+  "box_ap_per_class": {
+   "pedestrian": 0.2417302855319103,
+   "rider": 0.0,
+   "car": 0.364569091761166,
+   "truck": 0.31821093689730706,
+   "bus": 0.2953615771524622,
+   "train": 0.0504950495049505,
+   "motorcycle": 0.1749174917491749,
+   "bicycle": 0.08550024982608526
+  },
+  "ap_per_class": {
+   "pedestrian": 0.1332353259257344,
+   "rider": 0.0,
+   "car": 0.2766400055447898,
+   "truck": 0.27998231609344554,
+   "bus": 0.2768024716605961,
+   "train": 0.05891089108910891,
+   "motorcycle": 0.11848184818481847,
+   "bicycle": 0.031129775327208942
+  }
+ },
+ "spread_infer_p50_pct": 0.1158402889105958,
+ "spread_deploy_pct": 0.009546281398081799,
+ "args": {
+  "model": "runs/weights/rf-detr-seg-nano.pt",
+  "family": "rfdetr",
+  "imgsz": 312,
+  "runtime": "openvino",
+  "precision": "fp32",
+  "isa": "default",
+  "split": "val",
+  "out": "results/bench",
+  "tag": "rf-detr-seg-nano",
+  "class_map": "coco",
+  "nms": "e2e",
+  "train_imgsz": "coco",
+  "variant": "nano",
+  "hw_profile": "cpu_sim",
+  "threads": 4,
+  "conf": 0.001,
+  "n_timed": 100,
+  "repeats": 3,
+  "notes": "zero-shot COCO pretrained; OV reads rfdetr ONNX",
+  "ci": false,
+  "worker": false,
+  "artifact": "runs/export/rf-detr-seg-nano_161a209e_rfdetr_nano/rfdetr-seg-nano.onnx",
+  "pred_out": "results/bench/rf-detr-seg-nano_openvino_fp32_312_default_val_1796209706_pred.json",
+  "worker_out": "results/bench/rf-detr-seg-nano_openvino_fp32_312_default_val_1796209706_worker.json"
+ }
+}

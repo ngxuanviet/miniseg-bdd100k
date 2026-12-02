@@ -1,0 +1,9 @@
+tag,family,role,imgsz,epochs,train_min,gpu_min,mask_map,mask_map50,box_map,source
+y26n_640,ultralytics,student,640,15,4.33,4.33,0.1211,0.2141,0.148,ultralytics_val
+y11n_640,ultralytics,student,640,15,3.04,3.04,0.1118,0.192,0.1337,ultralytics_val
+y26n_960,ultralytics,student,960,15,6.35,6.35,0.1661,0.2794,0.1872,ultralytics_val
+y26m_640_teacher,ultralytics,teacher,640,30,16.5,16.5,0.1291,0.2377,0.1731,ultralytics_val
+rfdetr_seg_n,rfdetr,student,312,15,17.25,17.25,0.1586,0.2863,0.198,rfdetr_eval
+rfdetr_seg_m_teacher,rfdetr,teacher,432,30,46.91,46.91,0.1936,0.3297,0.2339,rfdetr_eval
+y26n_640_kd_y26m,ultralytics,student_kd,640,15,7.67,9.7,0.1148,0.1979,0.1357,ultralytics_val
+y26n_640_kd_rfdetr,ultralytics,student_kd,640,15,7.67,13.74,0.1366,0.2425,0.1701,ultralytics_val

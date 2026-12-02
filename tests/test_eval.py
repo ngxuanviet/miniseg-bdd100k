@@ -36,3 +36,12 @@ def test_bootstrap_matches_cocoeval():
 def test_empty_preds():
     r = evaluate([], GT)
     assert r["mask_map"] <= 0 or np.isnan(r["mask_map"]) or r["mask_map"] == 0
+
+def test_cluster_bootstrap_and_threshold():
+    from src.eval import select_conf
+    p = gt_as_preds()
+    r = evaluate(p, GT, ci=True, ci_n=20)
+    assert "cluster" in r["ci95"]["unit"] and r["ci95"]["mask_map"][0] > 0.99
+    assert r["ci95_image"]["unit"] == "image"
+    best, f1, _ = select_conf(p, GT)
+    assert f1 > 0.99

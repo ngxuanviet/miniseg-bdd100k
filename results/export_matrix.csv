@@ -1,4 +1,4 @@
 model,target,status,seconds,error_summary
-yolo26n-seg@640,onnx_fp32,ok,3.9,
-yolo26n-seg@640,openvino_fp32,ok,4.0,
-rf-detr-seg-nano,onnx_fp32,ok,7.1,
+yolo26n-seg@640[e2e],onnx_fp32,ok,4.1,
+yolo26n-seg@640[e2e],openvino_fp32,ok,3.7,
+rf-detr-seg-nano,onnx_fp32,ok,7.7,

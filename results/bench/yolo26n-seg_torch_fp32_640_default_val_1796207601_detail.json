@@ -1,0 +1,159 @@
+{
+ "row": {
+  "model": "yolo26n-seg",
+  "family": "yolo",
+  "train_imgsz": "coco",
+  "eval_imgsz": 640,
+  "runtime": "torch",
+  "precision": "fp32",
+  "hw_profile": "cpu_sim",
+  "isa": "default",
+  "mask_map": 0.157,
+  "mask_map50": 0.2482,
+  "box_map": 0.1775,
+  "ap_small": 0.0319,
+  "ap_medium": 0.1805,
+  "ap_large": 0.4283,
+  "ap_two_wheel": 0.038,
+  "ap_per_class_json": "{\"pedestrian\": 0.1885, \"rider\": 0.0, \"car\": 0.3011, \"truck\": 0.1807, \"bus\": 0.2442, \"train\": 0.2272, \"motorcycle\": 0.0653, \"bicycle\": 0.0486}",
+  "lat_infer_p50": 73.8,
+  "lat_infer_p95": 92.8,
+  "lat_e2e_p50": 326.6,
+  "lat_e2e_p95": 388.1,
+  "thr_img_s": 3.07,
+  "repeat_spread_pct": 4.0,
+  "peak_rss_mb": 749.0,
+  "model_size_mb": 6.7,
+  "input_shape": "1x3x384x640",
+  "nms": "e2e",
+  "threads": "4 (torch/own)",
+  "deploy_conf": 0.18,
+  "thr_deploy_img_s": 10.307,
+  "notes": "zero-shot COCO pretrained; repeat of same config (reproducibility)"
+ },
+ "worker": {
+  "rep": [
+   {
+    "e2e_p50": 326.5723249933217,
+    "e2e_p95": 396.4882088032027,
+    "inf_p50": 73.4985314993537,
+    "inf_p95": 92.83000690484187
+   },
+   {
+    "e2e_p50": 325.138711501495,
+    "e2e_p95": 388.14524153931416,
+    "inf_p50": 73.78356700064614,
+    "inf_p95": 90.56931714512757
+   },
+   {
+    "e2e_p50": 338.2599789983942,
+    "e2e_p95": 386.49427204582025,
+    "inf_p50": 76.05856600275729,
+    "inf_p95": 96.47038699695258
+   }
+  ],
+  "thr": 3.069859333383155,
+  "wall": 65.14956494100625,
+  "n": 200,
+  "mean_ms": {
+   "decode": 5.98792675009463,
+   "pre": 2.3216964101690487,
+   "infer": 75.99215426011749,
+   "post": 26.95347398960924,
+   "mask": 35.60533974673793,
+   "rle": 170.63972169402405
+  },
+  "mean_dets": 79.73,
+  "isa_env": null,
+  "n_preds": 15969,
+  "input_hw": [
+   384,
+   640
+  ],
+  "nms_mode": "e2e",
+  "rss": 749.232128,
+  "threads_applied": {
+   "requested": 4
+  },
+  "deploy_conf": 0.18,
+  "deploy_f1_tune": 0.5037707390648567,
+  "thr_deploy": [
+   10.388587532516107,
+   10.225094318331388
+  ],
+  "deploy_dets_per_img": 8.195
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_preds": 15969,
+  "mask_map": 0.15695906265527096,
+  "mask_map50": 0.2482068511695492,
+  "mask_map75": 0.15581083260417383,
+  "ap_small": 0.031939091195968924,
+  "ap_medium": 0.18048019292553186,
+  "ap_large": 0.4282621892615398,
+  "mask_ap_per_class": {
+   "pedestrian": 0.18850872359671136,
+   "rider": 0.0,
+   "car": 0.3010796333083219,
+   "truck": 0.1806929715765108,
+   "bus": 0.24421441222742746,
+   "train": 0.22722772277227724,
+   "motorcycle": 0.06534653465346532,
+   "bicycle": 0.04860250310745361
+  },
+  "ap_two_wheel": 0.037983012586972974,
+  "ap_two_wheel_skipped": [],
+  "box_map": 0.17754610756783798,
+  "box_map50": 0.25968180881476877,
+  "box_map75": 0.18991229641256077,
+  "box_ap_per_class": {
+   "pedestrian": 0.24693289450521486,
+   "rider": 0.0,
+   "car": 0.347170595862434,
+   "truck": 0.1821942753353045,
+   "bus": 0.25970552536425107,
+   "train": 0.201980198019802,
+   "motorcycle": 0.1069306930693069,
+   "bicycle": 0.07545467838639068
+  },
+  "ap_per_class": {
+   "pedestrian": 0.18850872359671136,
+   "rider": 0.0,
+   "car": 0.3010796333083219,
+   "truck": 0.1806929715765108,
+   "bus": 0.24421441222742746,
+   "train": 0.22722772277227724,
+   "motorcycle": 0.06534653465346532,
+   "bicycle": 0.04860250310745361
+  }
+ },
+ "spread_infer_p50_pct": 3.4696540265953346,
+ "spread_deploy_pct": 1.5862592172295218,
+ "args": {
+  "model": "runs/weights/yolo26n-seg.pt",
+  "family": "yolo",
+  "imgsz": 640,
+  "runtime": "torch",
+  "precision": "fp32",
+  "isa": "default",
+  "split": "val",
+  "out": "results/bench",
+  "tag": "yolo26n-seg",
+  "class_map": "coco",
+  "nms": "e2e",
+  "train_imgsz": "coco",
+  "variant": "nano",
+  "hw_profile": "cpu_sim",
+  "threads": 4,
+  "conf": 0.001,
+  "n_timed": 100,
+  "repeats": 3,
+  "notes": "zero-shot COCO pretrained; repeat of same config (reproducibility)",
+  "ci": false,
+  "worker": false,
+  "artifact": "runs/weights/yolo26n-seg.pt",
+  "pred_out": "results/bench/yolo26n-seg_torch_fp32_640_default_val_1796207601_pred.json",
+  "worker_out": "results/bench/yolo26n-seg_torch_fp32_640_default_val_1796207601_worker.json"
+ }
+}

@@ -24,6 +24,7 @@ class RFDetrPredictor(Predictor):
         super().__init__()
         self.runtime, self.conf, self.nsel, self.threads = runtime, conf, num_select, threads
         self.cmap = COCO91_TO_BDD if class_map == "coco" else FT_MAP
+        self.nms_mode = "e2e"; self._tm = 0.0
         self.label_offset = label_offset
         self.name = f"rfdetr:{runtime}:{path}"
         if runtime == "torch":
@@ -33,14 +34,17 @@ class RFDetrPredictor(Predictor):
             self._net = m.model.model.eval(); self._net.export()
             self._torch = torch
             self.res = resolution or m.model.resolution
+            self.input_hw = (self.res, self.res)
             self._run = self._run_torch
         elif runtime == "ort":
             import onnxruntime as ort
             so = ort.SessionOptions(); so.intra_op_num_threads = threads; so.inter_op_num_threads = 1
+            self.threads_applied = threads
             so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
             self._s = ort.InferenceSession(str(path), so, providers=["CPUExecutionProvider"])
             self._in = self._s.get_inputs()[0].name
             self.res = resolution or self._s.get_inputs()[0].shape[2]
+            self.input_hw = (self.res, self.res)
             self._run = self._run_ort
         elif runtime == "openvino":
             import openvino as ov
@@ -48,6 +52,7 @@ class RFDetrPredictor(Predictor):
             cfg = {"PERFORMANCE_HINT": "LATENCY", "INFERENCE_NUM_THREADS": threads}
             self._c = core.compile_model(core.read_model(str(path)), "CPU", cfg)
             self.res = resolution or self._c.input(0).shape[2]
+            self.input_hw = (self.res, self.res)
             self._req = self._c.create_infer_request()
             self._run = self._run_ov
         else:
@@ -100,9 +105,11 @@ class RFDetrPredictor(Predictor):
         x1 = np.clip((cx - bw / 2) * w, 0, w); y1 = np.clip((cy - bh / 2) * h, 0, h)
         x2 = np.clip((cx + bw / 2) * w, 0, w); y2 = np.clip((cy + bh / 2) * h, 0, h)
         ml = masks[q]
+        tm = time.perf_counter()
         up = np.empty((len(q), h, w), np.uint8)
         for i in range(len(q)):
             up[i] = cv2.resize(ml[i], (w, h), interpolation=cv2.INTER_LINEAR) > 0
+        self._tm = (time.perf_counter() - tm) * 1e3
         return q, c, s, (x1, y1, x2, y2), up
 
     def predict(self, img_bgr):
@@ -111,7 +118,7 @@ class RFDetrPredictor(Predictor):
         t1 = time.perf_counter(); outs = self.forward(x)
         t2 = time.perf_counter(); res = self.postprocess(outs, h, w)
         t3 = time.perf_counter()
-        self.timings.update(pre=(t1 - t0) * 1e3, infer=(t2 - t1) * 1e3, post=(t3 - t2) * 1e3, rle=0.0)
+        self.timings.update(pre=(t1 - t0) * 1e3, infer=(t2 - t1) * 1e3, post=(t3 - t2) * 1e3 - self._tm, mask=self._tm, rle=0.0)
         if not res:
             return []
         q, c, s, (x1, y1, x2, y2), up = res

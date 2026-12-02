@@ -1,4 +1,4 @@
-[{"stream_name":"stdout","time":6.676338596,"data":"tar /kaggle/input/notebooks/ngxuanviet/s1-pilot-data/pilot_s.tar\n"}
+[{"stream_name":"stdout","time":6.676338596,"data":"tar /kaggle/input/notebooks/<user>/s1-pilot-data/pilot_s.tar\n"}
 ,{"stream_name":"stderr","time":7.023475157,"data":"/kaggle/src/script.py:71: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
 ,{"stream_name":"stderr","time":7.023499351,"data":"  with tarfile.open(tar) as t: t.extractall(TMP)\n"}
 ,{"stream_name":"stdout","time":9.069831404,"data":"['pilot_s']\n"}

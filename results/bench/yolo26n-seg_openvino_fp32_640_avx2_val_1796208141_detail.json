@@ -1,0 +1,160 @@
+{
+ "row": {
+  "model": "yolo26n-seg",
+  "family": "yolo",
+  "train_imgsz": "coco",
+  "eval_imgsz": 640,
+  "runtime": "openvino",
+  "precision": "fp32",
+  "hw_profile": "cpu_sim",
+  "isa": "avx2",
+  "mask_map": 0.157,
+  "mask_map50": 0.2482,
+  "box_map": 0.1775,
+  "ap_small": 0.0319,
+  "ap_medium": 0.1805,
+  "ap_large": 0.4283,
+  "ap_two_wheel": 0.038,
+  "ap_per_class_json": "{\"pedestrian\": 0.1885, \"rider\": 0.0, \"car\": 0.3011, \"truck\": 0.1807, \"bus\": 0.2442, \"train\": 0.2272, \"motorcycle\": 0.0653, \"bicycle\": 0.0486}",
+  "lat_infer_p50": 83.0,
+  "lat_infer_p95": 104.5,
+  "lat_e2e_p50": 408.8,
+  "lat_e2e_p95": 469.7,
+  "thr_img_s": 2.503,
+  "repeat_spread_pct": 1.4,
+  "peak_rss_mb": 800.0,
+  "model_size_mb": 11.4,
+  "input_shape": "1x3x384x640",
+  "nms": "e2e",
+  "threads": "4 (ov_threads=2)",
+  "deploy_conf": 0.18,
+  "thr_deploy_img_s": 8.535,
+  "notes": "zero-shot COCO pretrained; avx2 proxy valid for OpenVINO only"
+ },
+ "worker": {
+  "rep": [
+   {
+    "e2e_p50": 409.0570004991605,
+    "e2e_p95": 459.14852079513366,
+    "inf_p50": 82.19490549527109,
+    "inf_p95": 107.03767590239295
+   },
+   {
+    "e2e_p50": 408.7532455014298,
+    "e2e_p95": 470.1493715554534,
+    "inf_p50": 84.13938600278925,
+    "inf_p95": 104.51177319555427
+   },
+   {
+    "e2e_p50": 403.519610503281,
+    "e2e_p95": 469.7348067507846,
+    "inf_p50": 83.02459550031926,
+    "inf_p95": 99.79555129611981
+   }
+  ],
+  "thr": 2.50262848141335,
+  "wall": 79.9159769359976,
+  "n": 200,
+  "mean_ms": {
+   "decode": 6.004770566360094,
+   "pre": 2.4543734867863045,
+   "infer": 85.30472897997242,
+   "post": 32.22110934346953,
+   "mask": 48.64993866673709,
+   "rle": 214.3528053999762
+  },
+  "mean_dets": 79.73,
+  "isa_env": "AVX2",
+  "n_preds": 15969,
+  "input_hw": [
+   384,
+   640
+  ],
+  "nms_mode": "e2e",
+  "rss": 799.809536,
+  "threads_applied": {
+   "ov_threads": 2,
+   "requested": 4
+  },
+  "deploy_conf": 0.18,
+  "deploy_f1_tune": 0.5037707390648567,
+  "thr_deploy": [
+   8.511208671631929,
+   8.558049676396134
+  ],
+  "deploy_dets_per_img": 8.195
+ },
+ "metrics": {
+  "n_images": 200,
+  "n_preds": 15969,
+  "mask_map": 0.1569591230869382,
+  "mask_map50": 0.24820694285303568,
+  "mask_map75": 0.15581083260417383,
+  "ap_small": 0.031939091195968924,
+  "ap_medium": 0.18048019292553186,
+  "ap_large": 0.4282621892615398,
+  "mask_ap_per_class": {
+   "pedestrian": 0.18850872359671136,
+   "rider": 0.0,
+   "car": 0.3010798765767516,
+   "truck": 0.18069321176141906,
+   "bus": 0.24421441222742746,
+   "train": 0.22722772277227724,
+   "motorcycle": 0.06534653465346532,
+   "bicycle": 0.04860250310745361
+  },
+  "ap_two_wheel": 0.037983012586972974,
+  "ap_two_wheel_skipped": [],
+  "box_map": 0.17754610055068396,
+  "box_map50": 0.2596819043722054,
+  "box_map75": 0.18991233097161384,
+  "box_ap_per_class": {
+   "pedestrian": 0.24693289450521486,
+   "rider": 0.0,
+   "car": 0.3471703341475813,
+   "truck": 0.18219448091292492,
+   "bus": 0.25970552536425107,
+   "train": 0.201980198019802,
+   "motorcycle": 0.1069306930693069,
+   "bicycle": 0.07545467838639068
+  },
+  "ap_per_class": {
+   "pedestrian": 0.18850872359671136,
+   "rider": 0.0,
+   "car": 0.3010798765767516,
+   "truck": 0.18069321176141906,
+   "bus": 0.24421441222742746,
+   "train": 0.22722772277227724,
+   "motorcycle": 0.06534653465346532,
+   "bicycle": 0.04860250310745361
+  }
+ },
+ "spread_infer_p50_pct": 2.3420535755704917,
+ "spread_deploy_pct": 0.5488346805602945,
+ "args": {
+  "model": "runs/weights/yolo26n-seg.pt",
+  "family": "yolo",
+  "imgsz": 640,
+  "runtime": "openvino",
+  "precision": "fp32",
+  "isa": "avx2",
+  "split": "val",
+  "out": "results/bench",
+  "tag": "yolo26n-seg",
+  "class_map": "coco",
+  "nms": "e2e",
+  "train_imgsz": "coco",
+  "variant": "nano",
+  "hw_profile": "cpu_sim",
+  "threads": 4,
+  "conf": 0.001,
+  "n_timed": 100,
+  "repeats": 3,
+  "notes": "zero-shot COCO pretrained; avx2 proxy valid for OpenVINO only",
+  "ci": false,
+  "worker": false,
+  "artifact": "runs/export/yolo26n-seg_dac52384_384x640_fp32_e2e/yolo26n-seg_openvino_model",
+  "pred_out": "results/bench/yolo26n-seg_openvino_fp32_640_avx2_val_1796208141_pred.json",
+  "worker_out": "results/bench/yolo26n-seg_openvino_fp32_640_avx2_val_1796208141_worker.json"
+ }
+}
