@@ -1,0 +1,16 @@
+{
+ "id": "ngxuanviet/s0-bdd100k-check",
+ "title": "s0-bdd100k-check",
+ "code_file": "check.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": false,
+ "dataset_sources": [
+  "mohotta/bdd100k-ins-seg-labels-trainvalx",
+  "hngbimnh/bdd100k-images-10k"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

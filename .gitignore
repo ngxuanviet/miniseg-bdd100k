@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+runs/**/*.pt
+runs/**/*.onnx
+runs/**/*.engine
+runs/**/*.tflite
+runs/**/*_openvino_model/
+data/
+*.zip
+kaggle.json
+.env

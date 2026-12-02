@@ -1,0 +1,102 @@
+{
+ "nvidia_smi": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB",
+ "cpu_count": 4,
+ "input_tree": {
+  "/kaggle/input": {
+   "n_files": 0,
+   "sample": [],
+   "n_dirs": 1
+  },
+  "/kaggle/input/datasets": {
+   "n_files": 0,
+   "sample": [],
+   "n_dirs": 2
+  },
+  "/kaggle/input/datasets/mohotta": {
+   "n_files": 0,
+   "sample": [],
+   "n_dirs": 1
+  },
+  "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx": {
+   "n_files": 0,
+   "sample": [],
+   "n_dirs": 1
+  },
+  "/kaggle/input/datasets/hngbimnh": {
+   "n_files": 0,
+   "sample": [],
+   "n_dirs": 1
+  },
+  "/kaggle/input/datasets/hngbimnh/bdd100k-images-10k": {
+   "n_files": 0,
+   "sample": [],
+   "n_dirs": 1
+  }
+ },
+ "paths": {
+  "img": {
+   "train": "/kaggle/input/datasets/hngbimnh/bdd100k-images-10k/bdd100k/images/10k/train",
+   "val": "/kaggle/input/datasets/hngbimnh/bdd100k-images-10k/bdd100k/images/10k/val",
+   "test": "/kaggle/input/datasets/hngbimnh/bdd100k-images-10k/bdd100k/images/10k/test"
+  },
+  "bitmasks": {
+   "train": "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/bitmasks/train",
+   "val": "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/bitmasks/val"
+  }
+ },
+ "n_img_train": 7000,
+ "n_img_val": 1000,
+ "n_img_test": 2000,
+ "n_mask_train": 7000,
+ "n_mask_val": 1000,
+ "train_masks_without_img": 0,
+ "train_imgs_without_mask": 0,
+ "val_masks_without_img": 0,
+ "val_imgs_without_mask": 0,
+ "json_files": [
+  "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/polygons/ins_seg_train.json",
+  "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/polygons/ins_seg_val.json",
+  "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/rles/ins_seg_train.json",
+  "/kaggle/input/datasets/mohotta/bdd100k-ins-seg-labels-trainvalx/bdd100k/labels/ins_seg/rles/ins_seg_val.json"
+ ],
+ "val_sampled_masks": 1000,
+ "val_bad_masks": 0,
+ "val_shapes": {
+  "(720, 1280, 4)": 1000
+ },
+ "val_instances": 12996,
+ "val_class_counts": {
+  "car": 10876,
+  "truck": 527,
+  "pedestrian": 1176,
+  "bus": 219,
+  "rider": 45,
+  "motorcycle": 47,
+  "bicycle": 99,
+  "train": 7
+ },
+ "val_area_small_lt32sq": 0.5403200984918436,
+ "val_area_medium": 0.3120960295475531,
+ "train_sampled_masks": 1000,
+ "train_bad_masks": 0,
+ "train_shapes": {
+  "(720, 1280, 4)": 1000
+ },
+ "train_instances": 13098,
+ "train_class_counts": {
+  "car": 10483,
+  "truck": 542,
+  "pedestrian": 1539,
+  "bicycle": 138,
+  "bus": 250,
+  "motorcycle": 74,
+  "rider": 56,
+  "train": 16
+ },
+ "train_area_small_lt32sq": 0.5518399755687892,
+ "train_area_medium": 0.30936020766529243,
+ "val_img_sizes_sample": {
+  "(1280, 720)": 200
+ },
+ "elapsed_s": 354.6
+}
